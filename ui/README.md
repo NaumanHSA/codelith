@@ -54,7 +54,10 @@ src/
 | `/app/chat` | Ask the code: conversation, with citations, sources and the answer's steps beside it |
 | `/app/documentation` | Documentation: totals across codebases and one row per codebase; published sites and documents as tabs |
 | `/app/projects/:id/docs/…` | The documentation site: read, write, revise, publish |
-| `/app/projects/:id/drift` | Changes between two readings, and rewriting the pages they made stale |
+| `/app/projects/:id/drift` | Changes between two readings, line by line, with the commits between, and rewriting the pages they made stale |
+| `/app/projects/:id/history` | Every reading against the one before it, and its files as they were |
+| `/app/projects/:id/qa` | QA: pick areas and depth, the run, and its findings with their fixes |
+| `/app/projects/:id/review` | A change checked against the reading, and every review kept |
 | `/app/jobs`, `…/jobs/:id` | Runs: the history, and one run live |
 | `/app/settings` | Models and their capabilities; agents attached over MCP |
 

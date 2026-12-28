@@ -93,15 +93,15 @@ found" and the reader is told something false.
 
 ## Reading a file back
 
-Analysis discards the checkout, so there is no file on disk to open. What the source
-viewer shows is a **reconstruction from stored chunks**.
+Analysis discards the checkout, but the reading [keeps every file](knowledge-base.md#files),
+so what you open in the studio is the whole file as it was at that commit.
 
-Chunks overlap in places and leave holes in others, so a file comes back as *segments*
-rather than a string. A hole is a segment of its own, naming the lines it spans — because
-splicing the next chunk onto the last would render code in an order that does not exist
-in the file.
+A reading taken before files were kept has only its chunks, and there a file is a
+**reconstruction**. Chunks overlap in places and leave holes in others, so it comes back
+as *segments* rather than a string. A hole is a segment of its own, naming the lines it
+spans, because splicing the next chunk onto the last would show code in an order that
+does not exist in the file. **What changed** can fetch the real files from git.
 
-A file that was seen but kept nothing comes back marked `indexed: false`, and the tree
-lists it greyed rather than dropping it. "We read this and have nothing to show" and "no
-such file" are different answers, and a reader who cannot find `README.md` in the tree
-would conclude the wrong one.
+A file that was seen but kept nothing comes back marked `indexed: false`, and is listed
+greyed rather than dropped. "We read this and have nothing to show" and "no such file"
+are different answers.

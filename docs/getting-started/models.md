@@ -7,13 +7,13 @@ as the endpoint speaks the OpenAI API.
 
 | Tier | Used for | A reasonable local choice |
 |---|---|---|
-| **quality** | writing, review, validation, architecture, planning | a 7-14B instruct model |
-| **fast** | classification, extraction, diagrams, summarising | a 1-3B instruct model |
+| **quality** | writing, review, validation, architecture, planning, diagrams | a 7-14B instruct model |
+| **fast** | classification, extraction, summarising | a 1-3B instruct model |
 | **embedding** | indexing and retrieval | any embedding model |
 
 Which tier handles which task is decided in `codelith/llm/router.py`, by task type,
-never by the caller. `write`, `review`, `validate`, `architecture` and `plan` go to
-quality; `classify`, `extract`, `diagram` and `summarize` go to fast. Anything
+never by the caller. `write`, `review`, `validate`, `architecture`, `plan`, `select` and
+`diagram` go to quality; `classify`, `extract` and `summarize` go to fast. Anything
 unrecognised goes to quality, because being slow is a better failure than being wrong.
 
 ## Configuring them

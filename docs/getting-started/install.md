@@ -69,6 +69,15 @@ codelith doctor                         # check the config before it fails deep
 codelith mcp                            # serve the knowledge base over MCP
 ```
 
+And once a codebase has been read, from inside its checkout:
+
+```bash
+codelith review                         # check your change before you merge it
+codelith qa --fail-on high              # fail a CI step on what QA finds
+codelith hook install                   # read every commit from now on
+codelith agents-md --write              # an AGENTS.md written from the reading
+```
+
 See the [CLI reference](../reference/cli.md).
 
 ## PyPI
@@ -79,14 +88,12 @@ than before.
 
 ## What gets created
 
-Nothing outside your home directory.
+| Path | What it is | Change it with |
+|---|---|---|
+| `~/.codelith/codelith.db` | The database: every knowledge base with the files it read, and every project, job and document | `DATABASE_URL` |
+| `~/.codelith/storage/` | Generated documents and exports | `STORAGE_DIR` |
+| `/tmp/repos/` | Clones, while a job is reading them. Removed when the job ends | `REPO_SCRATCH_DIR` |
+| `/tmp/jobs/{job_id}/` | Per-job traces and artefacts, if tracing is on | `JOB_SANDBOX_BASE_DIR` |
 
-| Path | What it is |
-|---|---|
-| `~/.codelith/codelith.db` | The database. Every knowledge base, project, job and document |
-| `~/.codelith/storage/` | Generated documents and exports |
-| `./repos/` | Clones, while a job is reading them. Removed when the job ends |
-| `./runs/{job_id}/` | Per-job traces and artefacts, if tracing is on |
-
-Override the first two with `CODELITH_HOME`, or individually with `DATABASE_URL` and
-`STORAGE_DIR`.
+`CODELITH_HOME` moves the first two together. In Docker it is `/data`, on the named
+volume. If you copy `.env.example`, the last two become `./repos` and `./runs`.

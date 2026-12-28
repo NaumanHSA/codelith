@@ -14,9 +14,9 @@ theme:
   language: en
   favicon: assets/codelith-logo.svg
   logo: assets/codelith-logo.svg
-  font: false # Bundled stacks only. The product's claim is that nothing leaves the
-              # machine; a docs site that phones Google for a typeface undercuts the
-              # first thing it says about itself.
+  font: false # Served from docs/assets/fonts by the stylesheet. The product's claim is
+              # that nothing leaves the machine; a docs site that phones Google for a
+              # typeface undercuts the first thing it says about itself.
   features:
     - navigation.instant
     - navigation.tracking
@@ -29,7 +29,7 @@ theme:
     - search.highlight
     - toc.follow
   palette:
-    scheme: default
+    scheme: slate # Dark only, like the studio.
     primary: custom
     accent: custom
   icon:

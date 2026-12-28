@@ -71,9 +71,9 @@ sit on different providers. Which tier a task gets is decided by task type in
 
 **No hardcoded colours.** Tokens live in `ui/src/styles/theme.css` and are surfaced as
 Tailwind utilities (`bg-panel`, `text-ink-dim`, `border-rule`, `text-hot-ink`). Never
-`bg-white` or `text-slate-600`. The categorical hues used by the knowledge graph
-(`--cat-1` … `--cat-6`) are validated for colour-vision deficiency; do not add a
-seventh without re-running that check.
+`bg-white` or `text-slate-600`. The only other colours are the kinds in
+`ui/src/app/lib/kinds.ts` and the brand logos in `ui/src/app/lib/brands.tsx`, which are
+data.
 
 **Nothing loads from a CDN at runtime.** Fonts are bundled in `ui/src/assets/fonts`.
 The product's claim is that nothing leaves the machine, and a webfont request is a
@@ -83,6 +83,13 @@ request.
 
 **All HTTP goes through `ui/src/app/lib/api.ts`** — it attaches the JWT, refreshes once
 on 401, retries, and only then bounces to sign-in.
+
+### In the docs (`docs/`)
+
+The site wears the studio's theme: `docs/stylesheets/codelith.css` repeats the tokens in
+`ui/src/styles/theme.css`, so a colour changed there is changed here too. The figures are
+drawn by `scripts/draw_figures.py`; change the words in it and run it, never the SVG. Check
+with `mkdocs build --strict` (`pip install -e ".[docs]"`).
 
 ## Tests
 

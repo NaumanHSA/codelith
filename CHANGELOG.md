@@ -8,6 +8,29 @@ All notable changes to Codelith are recorded here. The format follows
 
 ### Added
 
+- **QA**, rebuilt from scratch: security, data leakage, dependencies, error handling,
+  things that will break, performance, configuration and test gaps. Every finding points
+  at an exact line and says how sure it is, what it touches and how to fix it. Three
+  depths: *Quick* uses no model, *Thorough* has the quality model review the riskiest
+  functions, and *Run tests* installs and tests a fresh copy in Docker. Findings carry
+  across runs, and export as a fix plan or SARIF.
+- **Tour**: a guided walk on the knowledge graph for someone new to the code.
+- **Review a change**: a change checked against the reading before it is merged, in the
+  studio, as `codelith review`, and as the `review_changes` MCP tool.
+- **Every reading keeps its files**, each distinct content stored once, so a file opens
+  whole and two readings compare line by line. `KEEP_SOURCE_READINGS` limits how many.
+- **History**: the commits between two readings, every reading against the one before,
+  and one file's own history. Authors' names are kept, never emails.
+- **A new reading keeps what did not change**: vectors, module summaries, narratives and,
+  while the structure holds, the architecture. `codelith watch`, `codelith hook install`
+  and **Read every commit** use it to read each commit.
+- **Flows**: every route, command and job followed through the recorded calls to the data
+  it reaches.
+- **How to run it**, where danger collects, and size over time, on the codebase page.
+- **Four more MCP tools**, twelve in all: `review_changes`, `trace_flow`, `how_to` and
+  `qa_findings`. What agents asked and could not find is listed in Settings.
+- **`codelith qa`**, which can fail a CI step, and **`codelith agents-md`**, which writes
+  `AGENTS.md` or `CLAUDE.md` from the reading.
 - **The codebase page shows what analysis found.** An architecture map drawn from the
   services, relations and layers analysis has always written and nothing had ever read;
   a reader for the cross-cutting narratives, which were previously twelve topic chips
@@ -39,6 +62,11 @@ All notable changes to Codelith are recorded here. The format follows
 
 ### Changed
 
+- **The studio is redesigned** as a dark product app, with a tab per codebase and
+  conversation and the knowledge graph in 3D, its parts in columns from where work comes
+  in to where data lives.
+- **The documentation matches it**: the studio's theme and fonts, and figures drawn by a
+  script instead of kept as images nobody could edit.
 - **The source page's file list is a real tree.** It was one flat group per directory
   with every row at the same indent, on the reasoning that a repository is two levels
   deep. `controller/app/repositories` is four and Codelith goes deeper, so the shape of

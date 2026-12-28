@@ -34,7 +34,7 @@ appears in the set. A file nothing tests is a file a change to it is unverified 
 suite, and that is worth saying out loud.
 
 **What does this file declare?** `graph_symbols`, by path — which is also the symbol
-outline in the source viewer, and the table the
+outline beside a file in the studio, and the table the
 [lexical half of retrieval](chunks-and-retrieval.md#the-lexical-half) matches names
 against.
 
@@ -60,11 +60,31 @@ rather than in an app, so ranking by reach never requires opening one.
 A file is **high risk to edit** at a reach weight of 25 or more, or at 8 or more with no
 test reaching it.
 
+## Following a request
+
+A **flow** starts at a way in — a route, a command, a scheduled job — and follows the
+recorded calls to the data or outside service they reach, with the file and line of each
+step. It is built from the tables above, with no model call, so it stops where a call
+could not be resolved rather than guessing past it.
+
+## The shape of a codebase
+
+The parts analysis named are placed in four columns: **where work comes in**, **core
+logic**, **shared helpers**, and **data and outside services**. Which column a part gets
+is decided from the kinds of file it holds and which way the imports between parts mostly
+run.
+
+The knowledge graph draws those columns, and [Review a change](../apps.md#review-a-change)
+checks against the same ones, so an import that runs backwards is said out loud.
+
 ## Where you meet it
 
-- **The studio**, under any file in the source viewer: what it imports, who imports it,
-  what reaches it and how far, whether a test covers it, and which written pages
-  describe it.
+- **The knowledge graph** in the studio, beside any file: what it imports, who imports it,
+  what reaches it and how far, whether a test covers it, the path a request takes
+  through it, and which written pages describe it.
 - **[`before_edit`](../mcp.md#before_edit)** over MCP, which assembles all of it into
   the answer an agent wants before it changes something.
+- **[`trace_flow` and `blast_radius`](../mcp.md#the-twelve-tools)** over MCP.
+- **[Review a change](../apps.md#review-a-change)**, **[Tour](../apps.md#tour)** and
+  **[QA](../apps.md#qa)**, which rank and explain by it.
 - **[What changed](../apps.md#what-changed)**, which compares two readings.

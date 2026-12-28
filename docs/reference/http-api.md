@@ -1,13 +1,14 @@
 # HTTP API
 
-FastAPI, mounted at `/api/v1`. Around 90 routes.
+FastAPI, mounted at `/api/v1`. Around 125 routes.
 
 !!! tip "The full list is served by the app itself"
     Start Codelith and open **<http://localhost:8000/docs>**. That is generated from the
     code, so it cannot go stale the way a hand-written list would. This page describes
     the *shape*, so you know where to look.
 
-    Interactive docs are disabled when `APP_ENV=production`.
+    Interactive docs are off when `APP_ENV=production`, which is what the Docker setup
+    uses. The schema itself is always at **<http://localhost:8000/openapi.json>**.
 
 ## Shape
 
@@ -15,16 +16,16 @@ Routes are thin: validate input, call a service, return a schema. Business logic
 in `codelith/services/` and database access goes through `codelith/db/repositories/` —
 never SQLAlchemy from a route.
 
-| Group | Routes | What it covers |
-|---|---|---|
-| `projects` | 44 | Codebases, sources, analysis, the knowledge base, modules, files, evidence, chat, drift, composition, the documentation site |
-| `settings` | 12 | Configured models, tier assignments, connection tests |
-| `jobs` | 6 | Status, logs, cancellation |
-| `documents` | 5 | Generated documents and exports |
-| `publications` | 4 | Published documentation sites |
-| `auth` | 4 | Sign in, refresh, OAuth |
-| `organizations` | 3 | |
-| root | 8 | `/health`, `/metrics`, published sites, the studio |
+| Group | What it covers |
+|---|---|
+| `projects` | Codebases, sources, analysis, and everything read from a reading: files, modules, facts, the graph, flows, risk, history, comparisons, reviews, QA, the tour, chat, and the documentation site |
+| `settings` | Configured models, tier assignments, connection tests, kept-file storage |
+| `jobs` | Status, logs, cancellation |
+| `documents`, `documentation` | Generated documents, exports, and totals across codebases |
+| `publications`, `publishing` | Published documentation sites |
+| `auth`, `organizations` | Sign in, refresh, accounts |
+| `agents` | What coding agents asked over MCP |
+| root | `/health`, `/metrics`, published sites, the studio |
 
 ## The ones worth knowing
 
@@ -44,7 +45,7 @@ stream.
 the component the architecture pass placed it in.
 
 **`GET /api/v1/projects/{id}/files`** and **`/files/{path}`** — the file tree, and one
-file [rebuilt from stored chunks](../how-it-works/chunks-and-retrieval.md#reading-a-file-back).
+file [as the reading kept it](../how-it-works/chunks-and-retrieval.md#reading-a-file-back).
 A path that was seen but kept nothing returns `indexed: false` rather than 404.
 
 **`GET /api/v1/projects/{id}/preflight`** — what a change to a file or symbol would

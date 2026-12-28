@@ -16,7 +16,7 @@ Clones or opens the source, walks it, and parses every file a
 the raw material everything downstream reads.
 
 Skips the directories nobody means to analyse — `.git`, `node_modules`, `.venv`,
-`__pycache__`, `dist`, `build` — and files over 500 KB.
+`__pycache__`, `dist`, `build`, `coverage` — and files over 500 KB.
 
 **Writes:** the parsed codebase, in memory. **Model calls:** none.
 
@@ -26,11 +26,21 @@ Finds the facts that are true whether or not a model reads the code: routes,
 entrypoints, environment variables, datastores, dependencies, config files, CLI
 commands, scheduled tasks, external APIs, infra resources, test suites.
 
-Some of this is pattern work in a language provider (a FastAPI decorator is a route);
-some is manifest reading (`pyproject.toml`, `package.json`); some is a fast-tier model
-call for the parts that need judgement.
+Some of this is pattern work in a language provider (a FastAPI decorator is a route) and
+some is manifest reading (`pyproject.toml`, `package.json`). None of it asks a model.
 
-**Writes:** `kb_entities`. **Model tier:** fast.
+This is also the stage that **keeps the source**, while the checkout still exists:
+
+- every file it read, whole, each distinct content stored once across all readings
+- the project files it takes to run the code: manifests, lockfiles, Docker, CI, setup
+  guides, and environment files. A real `.env` keeps its variable names; its values are
+  masked before they reach the database
+- the commits git has, up to 1,000: hash, author's name, date, subject and files, never
+  an email
+- how often each file changed, over the last 90 days and over the history read
+
+**Writes:** `kb_entities`, `source_blobs`, `reading_files`, `source_commits`,
+`knowledge_bases.churn_json`. **Model calls:** none.
 
 ### 3. `graph_builder`
 
@@ -106,7 +116,7 @@ counts, role distribution, languages, embedding model and measured width.
 ## What happens to the clone
 
 It is deleted. The checkout is working material for the run; nothing needs it
-afterwards, because [a file is rebuilt from stored chunks](chunks-and-retrieval.md#reading-a-file-back).
+afterwards, because [the reading keeps its own copy of every file](chunks-and-retrieval.md#reading-a-file-back).
 
 Removal happens in a `finally`, so a run that failed halfway releases the disk exactly
 as one that succeeded does, and clones left by earlier versions are swept at startup.
@@ -120,8 +130,23 @@ Long work stays cancellable throughout. `JobCancelled` is never swallowed by a b
 `except` and never retried; a cancelled run leaves no half-built knowledge base looking
 usable.
 
-## Re-running
+## Reading a new commit
 
-Analysing a commit that already has a ready knowledge base reuses it. Pass `force` to
-rebuild. Analysing a *different* commit builds a second reading alongside the first,
-which is the raw material for [What changed](../apps.md#what-changed).
+A reading of a *different* commit is built alongside the last one, and does not start
+from zero. Each reading keeps a fingerprint of every file, and the new one compares its
+own with the previous reading's:
+
+| What | Kept when |
+|---|---|
+| Facts and the code graph | Always rebuilt: fast, and no model involved |
+| Search vectors | The chunk has the same file and the same text, and the embedding model is the same |
+| Module summaries | None of the module's files changed |
+| Architecture, site plan, questions | The structure is unchanged: the same modules, none re-summarised, no manifest touched |
+| Narratives | The modules and facts a topic was written from are the same and unchanged |
+
+So a small commit costs a small reading, and the reading records what it kept. Having two
+is what [What changed](../apps.md#what-changed) compares.
+
+Analysing a commit that already has a ready knowledge base reuses it. Pass `force`
+(`--from-scratch` on the command line) to read everything again, which is worth it after
+changing models.

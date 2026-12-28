@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/codelith-banner.png" alt="Codelith: local-first code intelligence" width="100%">
+  <img src="docs/assets/codelith-banner.svg" alt="Codelith: read a codebase once, use it many times" width="100%">
 </p>
 
 <p align="center">
@@ -7,20 +7,20 @@
   <img alt="Python" src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-ff6b35?style=flat-square&logo=python&logoColor=white">
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-ff6b35?style=flat-square"></a>
   <a href="https://github.com/NaumanHSA/codelith/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/NaumanHSA/codelith/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white"></a>
-  <a href="#-installing"><img alt="Install" src="https://img.shields.io/badge/install-from%20source%20%C2%B7%20Docker-14120f?style=flat-square"></a>
+  <a href="#-installing"><img alt="Install" src="https://img.shields.io/badge/install-from%20source%20%C2%B7%20Docker-18181c?style=flat-square"></a>
 </p>
 
 <p align="center">
-  <a href="https://naumanhsa.github.io/codelith/how-it-works/languages/"><img alt="Languages" src="https://img.shields.io/badge/reads-Python%20%C2%B7%20TypeScript%20%C2%B7%20Go%20%C2%B7%20Java-14120f?style=flat-square"></a>
-  <a href="https://naumanhsa.github.io/codelith/getting-started/models/"><img alt="Models" src="https://img.shields.io/badge/models-LM%20Studio%20%C2%B7%20Ollama%20%C2%B7%20vLLM%20%C2%B7%20OpenAI-14120f?style=flat-square"></a>
-  <a href="https://naumanhsa.github.io/codelith/how-it-works/knowledge-base/"><img alt="Storage" src="https://img.shields.io/badge/storage-one%20SQLite%20file-14120f?style=flat-square"></a>
-  <a href="https://naumanhsa.github.io/codelith/mcp/"><img alt="MCP" src="https://img.shields.io/badge/MCP-8%20tools-14120f?style=flat-square"></a>
+  <a href="https://naumanhsa.github.io/codelith/how-it-works/languages/"><img alt="Languages" src="https://img.shields.io/badge/reads-Python%20%C2%B7%20TypeScript%20%C2%B7%20Go%20%C2%B7%20Java-18181c?style=flat-square"></a>
+  <a href="https://naumanhsa.github.io/codelith/getting-started/models/"><img alt="Models" src="https://img.shields.io/badge/models-LM%20Studio%20%C2%B7%20Ollama%20%C2%B7%20vLLM%20%C2%B7%20OpenAI-18181c?style=flat-square"></a>
+  <a href="https://naumanhsa.github.io/codelith/how-it-works/knowledge-base/"><img alt="Storage" src="https://img.shields.io/badge/storage-one%20SQLite%20file-18181c?style=flat-square"></a>
+  <a href="https://naumanhsa.github.io/codelith/mcp/"><img alt="MCP" src="https://img.shields.io/badge/MCP-12%20tools-18181c?style=flat-square"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/NaumanHSA/codelith"><img alt="Stars" src="https://img.shields.io/github/stars/NaumanHSA/codelith?style=flat-square&logo=github&logoColor=white&color=55504a"></a>
-  <a href="https://github.com/NaumanHSA/codelith/issues"><img alt="Issues" src="https://img.shields.io/github/issues/NaumanHSA/codelith?style=flat-square&logo=github&logoColor=white&color=55504a"></a>
-  <a href="CHANGELOG.md"><img alt="Changelog" src="https://img.shields.io/badge/changelog-read-55504a?style=flat-square"></a>
+  <a href="https://github.com/NaumanHSA/codelith"><img alt="Stars" src="https://img.shields.io/github/stars/NaumanHSA/codelith?style=flat-square&logo=github&logoColor=white&color=3a3a43"></a>
+  <a href="https://github.com/NaumanHSA/codelith/issues"><img alt="Issues" src="https://img.shields.io/github/issues/NaumanHSA/codelith?style=flat-square&logo=github&logoColor=white&color=3a3a43"></a>
+  <a href="CHANGELOG.md"><img alt="Changelog" src="https://img.shields.io/badge/changelog-read-3a3a43?style=flat-square"></a>
   <img alt="Runs offline" src="https://img.shields.io/badge/runs-fully%20offline-2f9e44?style=flat-square">
 </p>
 
@@ -44,8 +44,9 @@ Your coding agent re-reads your repository from scratch every session, by greppi
 Codelith reads it **once**: every file, route, entrypoint, module boundary and
 dependency. That reading becomes a **knowledge base**, pinned to the commit it was
 taken from. Then it serves that reading back, to your editor over MCP, to a
-question-answering app with checked citations, to a documentation writer, and to a
-diff that tells you what moved between two commits.
+question-answering app with checked citations, to a documentation writer, to a QA pass
+that points at exact lines, to a guided tour for someone new, and to a diff that tells
+you what moved between two commits.
 
 **Analysis is the product. The apps are what it unlocks.**
 
@@ -55,7 +56,7 @@ Everything runs on your machine. The knowledge base is one SQLite file under
 database to run, no queue, no vector service, and no account anywhere.
 
 <p align="center">
-  <img src="docs/assets/architecture.png" alt="Sources are ingested, analysed once per commit into a knowledge base, and read by four apps and an MCP server." width="100%">
+  <img src="docs/assets/architecture.svg" alt="Sources are analysed once per commit into a knowledge base, read by five apps, two checks and an MCP server." width="100%">
 </p>
 
 ---
@@ -118,20 +119,35 @@ codelith doctor                         # check the config before it fails deep
 codelith mcp                            # serve the knowledge base over MCP
 ```
 
+And from inside a checkout that has been read:
+
+```bash
+codelith review                         # check a change before you merge it
+codelith qa --fail-on high              # run QA, and fail a CI step on what it finds
+codelith watch                          # read every commit while this runs
+codelith hook install                   # the same, through a git hook
+codelith agents-md --write              # write AGENTS.md from the reading
+```
+
 ---
 
 ## ♻️ Read once, use many times
 
 Analysis runs once per commit SHA and takes no document type. It must not, or the apps
 stop being interchangeable. Everything below reads the stored knowledge base, and
-**none of them re-open the repository**.
+**none of them re-open the repository**. A new commit gets a new reading that keeps what
+did not change, so reading every commit is cheap.
 
 | App | What it does | What it reads |
 |---|---|---|
 | **Documentation** | Structured documents in Markdown, DOCX, MkDocs or Docusaurus. Document types are offered from an evidence-backed menu, so a project with no HTTP routes is never offered an API Reference | retrieval, narratives |
 | **Ask the code** | Grounded question answering. Every citation is checked against the evidence actually retrieved, and one that does not resolve is stripped | retrieval, code graph |
-| **What changed** | The difference between two readings of the same repository: modules added or rewritten, routes that came and went, and which written pages now describe code that is no longer there | modules, entities, written pages |
-| **Before you edit** | What a change to a file or a symbol would touch: importers, transitive reach, call sites, whether a test covers it, and the pages that describe it. Also the `before_edit` MCP tool | code graph, entities, written pages |
+| **What changed** | Two readings of the same repository compared: every file line by line, the commits between, routes that came and went, and which written pages now describe code that is no longer there | kept files, modules, entities, written pages |
+| **Tour** | A guided walk on the knowledge graph for someone new to the code: where work comes in, one real request followed to its data, and the files where an edit hurts | code graph, flows, narratives |
+| **QA** | Security, data leakage, dependencies, error handling, things that will break, performance, deployment and test gaps. Every finding has an exact line, how sure it is, what it touches and how to fix it. Can run your tests in a Docker sandbox | kept files, code graph, flows, entities |
+
+Two checks use the same base without being apps. **Before you edit** says what a change to
+a file or symbol would reach, and **Review a change** says whether the one you made fits.
 
 Adding an app means one entry in `codelith/apps/registry.py` and one page, never a
 change to analysis. That rule is a test rather than a convention:
@@ -168,19 +184,23 @@ The server speaks JSON-RPC on stdin and stdout, which is what an editor launches
 writes nothing to stdout but the protocol, because a stray line of prose there is a
 parse error on the client. That is why `codelith mcp` prints no banner.
 
-Eight tools. Call `list_codebases` first: every other one takes a `codebase_id`, and
+Twelve tools. Call `list_codebases` first: every other one takes a `codebase_id`, and
 the ids are not guessable.
 
 | Tool | Answers |
 |---|---|
 | `list_codebases` | What has been analysed, with commit and size |
 | **`before_edit`** | **What an edit would touch. Call this first** |
+| **`review_changes`** | **Whether the change just made fits. Call this before saying you are done** |
 | `search_code` | Search the source, by meaning or by name |
 | `read_file` | A file as the knowledge base holds it |
 | `find_callers` | Who calls a symbol. **No embedding encodes this** |
 | `find_dependents` | Which files import a file |
 | `blast_radius` | Everything that transitively reaches a file, with distance |
 | `list_facts` | Routes, datastores, env vars, entrypoints and the rest |
+| `trace_flow` | How a request travels, function by function, to the data it reads or writes |
+| `how_to` | How a route, command, setting, model or test is added *here*, and how to run the code |
+| `qa_findings` | What QA found and nobody dismissed, and which areas it never checked |
 
 `before_edit` is the one that changes what this is for. The others answer questions
 about a codebase; that one is called *before* changing it. Give it a path or a symbol
@@ -219,8 +239,8 @@ key is sent.
 
 | Tier | Used for | A reasonable local choice |
 |---|---|---|
-| **quality** | writing, review, validation, architecture, planning | a 7-14B instruct model |
-| **fast** | classification, extraction, diagrams, summarising | a 1-3B instruct model |
+| **quality** | writing, review, validation, architecture, planning, diagrams | a 7-14B instruct model |
+| **fast** | classification, extraction, summarising | a 1-3B instruct model |
 | **embedding** | indexing and retrieval | any embedding model |
 
 Configure them in the studio under **Settings → Models**, or in `.env`:
@@ -249,7 +269,8 @@ caller.
 
 **Languages.** Python, TypeScript/JavaScript, Go, Java. Each is one provider under
 `codelith/languages/providers/`, and no language-specific code exists anywhere else, so
-adding a language means adding a provider rather than touching agents or schema.
+adding a language means adding a provider rather than touching agents or schema. Rust,
+C#, Ruby, PHP, C, C++ and Kotlin are searchable, without symbols or a graph.
 
 **Sources.** A public or private Git repository (any branch), a folder on disk, or an
 uploaded zip/tarball.

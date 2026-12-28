@@ -6,6 +6,35 @@ A knowledge base belongs to a project and is **keyed by the commit SHA** it read
 key is what makes a reading reproducible, makes re-analysis cheap, and makes comparing
 two readings meaningful.
 
+## Files
+
+Every reading keeps the files it read, whole, the way git keeps them.
+
+| Table | One row is |
+|---|---|
+| `source_blobs` | One distinct content, compressed, keyed by its SHA-256 |
+| `reading_files` | Which content one path had in one reading, and what kind of file it is |
+
+Each content is stored **once**, however many readings and codebases share it. A reading
+in which five files changed adds five blobs.
+
+Project files are kept too: manifests, lockfiles, Docker and CI files, setup guides, and
+environment files. A real `.env` keeps its names and none of its values.
+
+A reading taken before files were kept can have them fetched from git at its commit, from
+the **What changed** page. [`KEEP_SOURCE_READINGS`](../reference/configuration.md#kept-source)
+limits how many readings keep their files.
+
+## History
+
+`source_commits` holds the commits git had when a reading was taken, once per commit: the
+hash, its parents, the author's name, date, subject and the files it touched. Never an
+email.
+
+`churn_json` on the knowledge base holds how often each file changed. Weighted by how much
+depends on a file and whether a test reaches it, that is
+[where danger collects](../apps.md#health-over-time).
+
 ## Modules
 
 The unit a person thinks in: a package or a directory of code.
@@ -96,6 +125,12 @@ a fact; a service appearing is a decision somebody made.
 ## The code graph
 
 Six `graph_*` tables. Covered in [The code graph](code-graph.md).
+
+## What the apps add
+
+An app's own data lives in its own tables, so a project that never opens the app never
+pays for it. QA keeps its runs, findings, dismissals and designed tests in `qa_*`;
+written pages are in `doc_*`; kept change reviews are in `change_reviews`.
 
 ## Statistics
 

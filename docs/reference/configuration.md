@@ -4,8 +4,8 @@ Every setting is `pydantic-settings` in `codelith/config.py`, read from the envi
 or a `.env` file. There are no hardcoded values anywhere else.
 
 `.env` is optional: every setting has a working default, and
-[`.env.example`](https://github.com/NaumanHSA/codelith/blob/main/.env.example) documents
-all of them in the same order as below.
+[`.env.example`](https://github.com/NaumanHSA/codelith/blob/main/.env.example) lists all of
+them, marking where the value it suggests is not the built-in one.
 
 !!! note "The settings page wins"
     Models configured in the studio under **Settings → Models** override what `.env`
@@ -29,8 +29,8 @@ all of them in the same order as below.
 | `CODELITH_HOME` | `~/.codelith` | Moves the database and storage together |
 | `DATABASE_URL` | under `CODELITH_HOME` | Override individually |
 | `STORAGE_DIR` | under `CODELITH_HOME` | Documents and exports |
-| `REPO_SCRATCH_DIR` | `./repos` | Clones live here while a job reads them |
-| `JOB_SANDBOX_BASE_DIR` | `./runs` | Per-job traces and artefacts |
+| `REPO_SCRATCH_DIR` | `/tmp/repos` | Clones live here while a job reads them. `.env.example` sets `./repos` |
+| `JOB_SANDBOX_BASE_DIR` | `/tmp/jobs` | Per-job traces and artefacts. `.env.example` sets `./runs` |
 
 ## Models
 
@@ -96,7 +96,7 @@ needs the network.
 
 ## Tracing and artefacts
 
-`TRACING_*` controls the per-job trace under `./runs/{job_id}/`; `ARTIFACTS_*` controls
+`TRACING_*` controls the per-job trace, in a folder per job under `JOB_SANDBOX_BASE_DIR`; `ARTIFACTS_*` controls
 whether each stage's inputs and outputs are saved beside it. Both are on by default and
 are the first place to look when an answer seems wrong.
 

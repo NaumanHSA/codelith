@@ -1,7 +1,7 @@
 # Codelith
 
 <p align="center">
-  <img src="assets/codelith-banner.png" alt="Codelith: local-first code intelligence" width="100%">
+  <img src="assets/codelith-banner.svg" alt="Codelith: read a codebase once, use it many times" width="100%">
 </p>
 
 Your coding agent re-reads your repository from scratch every session, by grepping.
@@ -9,8 +9,9 @@ Your coding agent re-reads your repository from scratch every session, by greppi
 Codelith reads it **once**: every file, route, entrypoint, module boundary and
 dependency. That reading becomes a **knowledge base**, pinned to the commit it was
 taken from. Then it serves that reading back, to your editor over MCP, to a
-question-answering app with checked citations, to a documentation writer, and to a
-diff that tells you what moved between two commits.
+question-answering app with checked citations, to a documentation writer, to a QA pass
+that points at exact lines, to a guided tour for someone new, and to a diff that tells
+you what moved between two commits.
 
 !!! note "The sentence the whole design rests on"
     **Analysis is the product. The apps are what it unlocks.**
@@ -24,7 +25,7 @@ Everything runs on your machine. The knowledge base is one SQLite file under
 There is no database to run, no queue, no vector service, and no account anywhere.
 
 <p align="center">
-  <img src="assets/architecture.png" alt="Sources are ingested, analysed once per commit into a knowledge base, and read by four apps and an MCP server." width="100%">
+  <a href="assets/architecture.svg" title="Open full size"><img src="assets/architecture.svg" alt="Sources are analysed once per commit into a knowledge base, read by five apps, two checks and an MCP server." width="100%"></a>
 </p>
 
 ## Where to start
@@ -51,9 +52,22 @@ The README is a pitch. These pages are the mechanism.
 
 ## What reads the knowledge base
 
-[Four apps](apps.md) and [an MCP server](mcp.md). Adding an app means one registry
-entry and one page, never a change to analysis — and that is enforced by a test, not
-by convention.
+Five apps, and an [MCP server](mcp.md) that gives your coding agent the same base.
+
+| App | What you get |
+|---|---|
+| [Documentation](apps.md#documentation) | Pages written from the reading, offered only where the code supports them |
+| [Ask the code](apps.md#ask-the-code) | Answers whose citations were checked |
+| [What changed](apps.md#what-changed) | Two readings compared, line by line and by what it means |
+| [Tour](apps.md#tour) | A guided walk through the code for someone new to it |
+| [QA](apps.md#qa) | Security, leaks, error handling, dependencies and test gaps, each on an exact line |
+
+Two checks use the same base without being apps: [Before you edit](apps.md#before-you-edit)
+says what a change would reach, and [Review a change](apps.md#review-a-change) says
+whether the one you made fits.
+
+Adding an app means one registry entry and one page, never a change to analysis. A test
+enforces that.
 
 ## What this is not
 
@@ -61,10 +75,10 @@ Being clear about this saves time.
 
 - **Not a hosted service.** There is no server to sign up for. It runs on your machine
   and reads your code there.
-- **Not a linter.** It does not judge your code. It reads it, stores what it found, and
-  answers questions about it.
-- **Not an agent that edits for you.** It is read-only. What it gives an agent is the
-  context to edit well; the editing is still yours.
+- **Not a replacement for your linter.** [QA](apps.md#qa) looks for security holes,
+  leaks and code that will break, and leaves style to the tools you already run.
+- **Not an agent that edits for you.** It never changes your code. QA can suggest a
+  patch and an agent gets the context to edit well; applying either is up to you.
 - **Not magic about correctness.** Analysis is a model reading your code. The design
   puts checkable evidence under everything it claims — citations resolved against
   retrieved chunks, call edges only where the callee is unambiguous — but a summary is

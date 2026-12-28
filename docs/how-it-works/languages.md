@@ -5,13 +5,16 @@
 | Language | Provider | Extensions |
 |---|---|---|
 | **Python** | `python.py` | `.py`, `.pyi` |
-| **TypeScript / JavaScript** | `typescript.py` | `.ts`, `.tsx`, `.js`, `.jsx`, `.mjs` |
+| **TypeScript / JavaScript** | `typescript.py` | `.ts`, `.tsx`, `.mts`, `.cts`, `.js`, `.jsx`, `.mjs`, `.cjs` |
 | **Go** | `go.py` | `.go` |
 | **Java** | `java.py` | `.java` |
 
-Anything else is still **read**: a file no provider claims is chunked on line windows
-and embedded, so it is searchable and readable in the source viewer. What it does not
-get is symbols, imports, calls, or framework-aware facts.
+Rust, C#, Ruby, PHP, C, C++ and Kotlin are still **read**: their files are chunked on line
+windows and embedded, so they are searchable and can be opened. What they do not get is
+symbols, imports, calls, framework-aware facts or QA rules.
+
+Project files — manifests, lockfiles, Docker, CI, environment files, setup guides — are
+kept whatever the language.
 
 ## What a provider does
 
@@ -27,10 +30,25 @@ specific. It answers:
 - **What framework facts are visible** — a FastAPI decorator is a route, a Gin handler
   is a route, an `os.environ` read is an env var.
 - **What to skip** — `node_modules`, `__pycache__`, `vendor`, and the rest.
+- **How to run it** — what a manifest says about installing, running and testing.
+- **What looks wrong** — the rules [QA](../apps.md#qa) runs on this language.
+- **Where a request is guarded, and where its data ends up** — the auth checks, queries,
+  shells and file paths QA follows a route to.
+- **What it depends on** — what is declared, what a lockfile pins, and what is imported.
 
-Python's provider is the most complete, because it was first and because the product
-was built in it. Go and Java extract symbols, imports and routes; TypeScript adds the
-studio's own idioms.
+Each of these has a default of "cannot say", and QA reports that as unchecked rather than
+as clean. What each provider answers today:
+
+| | Python | TypeScript / JavaScript | Go | Java |
+|---|---|---|---|---|
+| Symbols, imports, calls | Yes | Yes | Yes | Yes |
+| Framework facts | Yes | Yes | Yes | Yes |
+| How to run it | Yes | Yes | Yes | Yes |
+| QA rules | On the syntax tree | On patterns | On patterns | On patterns |
+| Guards and sinks | Yes | Yes | Yes | Yes |
+| Declared and imported packages | Yes | Yes | Yes | — |
+| Lockfile versions | Yes | Yes | — | — |
+| Syntax newer than declared | Yes | — | — | — |
 
 ## The rule
 

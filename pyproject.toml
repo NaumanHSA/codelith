@@ -171,6 +171,8 @@ dev = [
 docs = [
     "mkdocs>=1.6.0",
     "mkdocs-material>=9.5.0",
+    # Reads the bundled fonts for scripts/draw_figures.py.
+    "fonttools[woff]>=4.50.0",
 ]
 
 [tool.ruff]
