@@ -78,6 +78,13 @@ def no_real_model(monkeypatch):
     monkeypatch.setattr(llm, "chat_completion", refuse)
 
 
+@pytest.fixture(autouse=True)
+def not_in_a_container(monkeypatch):
+    """`docker_ready` refuses inside a container before it asks the stand-in, so without
+    this the file fails wherever the suite itself runs in one."""
+    monkeypatch.setattr("codelith.core.runtime.in_container", lambda: False)
+
+
 class FakeDocker:
     """Answers like `docker` would, and remembers what it was asked."""
 

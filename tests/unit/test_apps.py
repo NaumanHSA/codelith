@@ -130,7 +130,14 @@ class TestAPlannedApp:
     def test_qa_is_registered_built_and_served(self) -> None:
         """QA came back to `main`, rebuilt (November 2026). A registry entry is a promise
         the studio makes, so it is kept only with the routes that serve it."""
+        from fastapi import FastAPI
+
         from codelith.api.v1.router import v1_router
 
+        # Asked of the schema, not of `v1_router.routes`: newer FastAPI keeps an included
+        # router there as one wrapper with no `path`, so its routes are not in that list.
+        app = FastAPI()
+        app.include_router(v1_router)
+
         assert APPS_BY_ID["qa"].built
-        assert any("/qa/runs" in getattr(r, "path", "") for r in v1_router.routes)
+        assert any("/qa/runs" in path for path in app.openapi()["paths"])
